@@ -4,7 +4,9 @@ import br.com.code.group.entity.enums.AtribuicaoMembro;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 
 @Entity
@@ -28,6 +30,15 @@ public class Membro {
 
     @OneToMany(mappedBy = "membro")
     private List<AlocacaoProjetoMembro> alocacoes = new ArrayList<>();
+
+    // Muitos usuarios poodem ter muitas Roles de acesso e usar set para ter uma colecao que nao se repete
+    @ManyToMany
+    @JoinTable(
+            name = "membro_role",
+            joinColumns = @JoinColumn(name = "membro_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private Set<Role> roles = new HashSet<>();
 
     // eFuncionario (colocar aqui ou na service?)
 
@@ -69,5 +80,18 @@ public class Membro {
 
     public void setAlocacoes(List<AlocacaoProjetoMembro> alocacoes) {
         this.alocacoes = alocacoes;
+    }
+
+    public void addRole(Role role){
+        roles.add(role);
+    }
+
+    public boolean hasRole(String roleName){
+        for(Role role : roles){
+            if(role.getAuthority().equals(roleName)){
+                return true;
+            }
+        }
+        return false;
     }
 }
