@@ -16,6 +16,10 @@ public class Membro {
 
     private String nome;
 
+    @Column(unique = true)
+    private String email;
+    private String password;
+
     @Enumerated(EnumType.STRING)
     private AtribuicaoMembro atribuicao;
 
